@@ -1,0 +1,15 @@
+version: "3.9"
+
+services:
+  bot:
+    build: .
+    image: incident-response-bot:dev
+    env_file: .env
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import httpx; httpx.get('http://localhost:8080/healthz', timeout=2).raise_for_status()"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
